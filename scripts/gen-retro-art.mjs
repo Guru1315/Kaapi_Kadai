@@ -2,9 +2,11 @@
 // Run with: node scripts/gen-retro-art.mjs
 // Everything is drawn from code (no stock images), so it is ours to ship and stays tiny.
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
+const isMain = import.meta.url === pathToFileURL(process.argv[1]).href;
 const out = new URL('../public/retro/', import.meta.url);
-mkdirSync(out, { recursive: true });
+if (isMain) mkdirSync(out, { recursive: true });
 const r = (n) => Math.round(n * 10) / 10;
 
 // ─── Madras skyline ─────────────────────────────────────────────────────────
@@ -108,8 +110,8 @@ function awning(x, y, w) {
   return stripes.join('');
 }
 
-const skyline = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice">
-  <defs>
+// The inner drawing is exported so the README banner (scripts/gen-readme-art.mjs) can reuse it.
+export const skylineInner = `  <defs>
     <mask id="sunStripes">
       <rect width="${W}" height="${H}" fill="#fff"/>
       ${Array.from({ length: 7 }, (_, i) => `<rect x="0" y="${300 + i * 17}" width="${W}" height="${3 + i * 1.6}" fill="#000"/>`).join('')}
@@ -153,9 +155,11 @@ const skyline = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"
   <!-- road -->
   <rect x="0" y="${G}" width="${W}" height="${H - G}" fill="#2a1a10"/>
   <path d="M0,${G + 10} H${W}" stroke="#e6a925" stroke-width="2.5" stroke-dasharray="34 26"/>
-</svg>
 `;
-writeFileSync(new URL('madras-skyline.svg', out), skyline);
+const skyline = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice">
+  ${skylineInner}</svg>
+`;
+if (isMain) writeFileSync(new URL('madras-skyline.svg', out), skyline);
 
 // ─── Kolam tile: dots and loops, very faint, for the paper background ─────
 const kolam = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
@@ -172,6 +176,7 @@ const kolam = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" vi
   </g>
 </svg>
 `;
-writeFileSync(new URL('kolam-tile.svg', out), kolam);
-
-console.log('Wrote public/retro/madras-skyline.svg and kolam-tile.svg');
+if (isMain) {
+  writeFileSync(new URL('kolam-tile.svg', out), kolam);
+  console.log('Wrote public/retro/madras-skyline.svg and kolam-tile.svg');
+}

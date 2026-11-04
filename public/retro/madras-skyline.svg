@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 440" preserveAspectRatio="xMidYMax slice">
-  <defs>
+    <defs>
     <mask id="sunStripes">
       <rect width="1600" height="440" fill="#fff"/>
       <rect x="0" y="300" width="1600" height="3" fill="#000"/><rect x="0" y="317" width="1600" height="4.6" fill="#000"/><rect x="0" y="334" width="1600" height="6.2" fill="#000"/><rect x="0" y="351" width="1600" height="7.800000000000001" fill="#000"/><rect x="0" y="368" width="1600" height="9.4" fill="#000"/><rect x="0" y="385" width="1600" height="11" fill="#000"/><rect x="0" y="402" width="1600" height="12.600000000000001" fill="#000"/>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" role="img" aria-label="A request goes from the browser through the Next.js API checks to Supabase, where Row Level Security blocks anything that is not yours.">
+<title>How a request flows</title>
+<style>
+  .bulb{fill:#fff6c2;stroke:#2a1a10;stroke-width:1}
+  .b0{animation:blink 1s steps(1) infinite}
+  .b1{animation:blink 1s steps(1) infinite .5s}
+  @keyframes blink{0%{opacity:1}50%{opacity:.25}}
+  .steam{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-dasharray:60 200;animation:steam 3.2s ease-in-out infinite;opacity:0}
+  .steam.s2{animation-delay:1s}.steam.s3{animation-delay:2s}
+  @keyframes steam{0%{stroke-dashoffset:60;opacity:0}30%{opacity:.85}100%{stroke-dashoffset:-140;opacity:0}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+  .wire{fill:none;stroke:#2a1a10;stroke-width:4;stroke-dasharray:2 12;stroke-linecap:round;animation:flow 1s linear infinite}
+  @keyframes flow{to{stroke-dashoffset:-14}}
+</style>
+<rect x="5" y="5" width="1590" height="790" rx="30" fill="#f3e3bf" stroke="#2a1a10" stroke-width="10"/>
+<text x="800" y="70" text-anchor="middle" font-family="Rockwell, 'Rockwell Extra Bold', 'Bodoni MT Black', Georgia, 'Times New Roman', serif" font-weight="900" font-size="44" fill="#6b1d18">How an order travels</text>
+<text x="800" y="106" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="600" font-size="19" fill="#5b4331" textLength="1180" lengthAdjust="spacingAndGlyphs">Every request passes four checks in the API, then the database checks again. Nobody can touch another person&#8217;s cart.</text>
+
+<polygon points="300,334 490.5,444 300,554 109.5,444" fill="#fbf3df" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round" /><polygon points="109.5,470 300,580 300,554 109.5,444" fill="#e3cfa2" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round" /><polygon points="490.5,470 300,580 300,554 490.5,444" fill="#cdb789" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round" /><polygon points="282.7,400 412.6,475 317.3,530 187.4,455" fill="#d7dcdc" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round" /><polygon points="187.4,465 317.3,540 317.3,530 187.4,455" fill="#aab3b5" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round" /><polygon points="412.6,485 317.3,540 317.3,530 412.6,475" fill="#8d999c" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round" /><polygon points="282.7,400 412.6,475 412.6,365 282.7,290" fill="#2a1a10" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round" /><g transform="matrix(0.866,0.5,0,1,289.6,302)">
+         <rect width="134" height="94" fill="#f08a3c"/>
+         <rect width="134" height="28" fill="#b42f26"/>
+         <text x="67" y="20" text-anchor="middle" font-family="Rockwell, 'Rockwell Extra Bold', 'Bodoni MT Black', Georgia, 'Times New Roman', serif" font-weight="900" font-size="15" fill="#ffd166" textLength="110" lengthAdjust="spacingAndGlyphs">KAAPI KADAI</text>
+         <path d="M58,84 L62,48 H76 L80,84 Z" fill="#d8a23a" stroke="#2a1a10" stroke-width="2"/>
+         <ellipse cx="69" cy="84" rx="24" ry="5" fill="#d8a23a" stroke="#2a1a10" stroke-width="2"/>
+       </g><polygon points="800,180 1007.8,300 834.6,400 626.8,280" fill="#2c6a50" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round" /><polygon points="626.8,430 834.6,550 834.6,400 626.8,280" fill="#1d4a39" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round" /><polygon points="1007.8,450 834.6,550 834.6,400 1007.8,300" fill="#163a2d" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round" /><g transform="matrix(0.866,-0.5,0.866,0.5,778.4,342.5)"><text x="0" y="0" font-family="Rockwell, 'Rockwell Extra Bold', 'Bodoni MT Black', Georgia, 'Times New Roman', serif" font-weight="900" font-size="34" fill="#ffd166">guard()</text></g><g transform="matrix(0.866,0.5,0,1,626.8,280)">
+         <text x="16" y="30" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="17" letter-spacing="1" fill="#fbf3df">NEXT.JS API · VERCEL</text>
+         <g transform="translate(22 56)">
+           <circle r="10" fill="#4a3a2a" stroke="#2a1a10" stroke-width="2"/>
+           <circle r="10" fill="#ffd166" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.20;0.22;.45;.5" dur="8s" repeatCount="indefinite"/></circle>
+           <text x="16" y="5" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="14" fill="#fbf3df">Rate limit</text></g><g transform="translate(134 56)">
+           <circle r="10" fill="#4a3a2a" stroke="#2a1a10" stroke-width="2"/>
+           <circle r="10" fill="#ffd166" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.24;0.26;.45;.5" dur="8s" repeatCount="indefinite"/></circle>
+           <text x="16" y="5" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="14" fill="#fbf3df">Same origin</text></g><g transform="translate(22 96)">
+           <circle r="10" fill="#4a3a2a" stroke="#2a1a10" stroke-width="2"/>
+           <circle r="10" fill="#ffd166" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.28;0.30;.45;.5" dur="8s" repeatCount="indefinite"/></circle>
+           <text x="16" y="5" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="14" fill="#fbf3df">Logged in</text></g><g transform="translate(134 96)">
+           <circle r="10" fill="#4a3a2a" stroke="#2a1a10" stroke-width="2"/>
+           <circle r="10" fill="#ffd166" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.32;0.34;.45;.5" dur="8s" repeatCount="indefinite"/></circle>
+           <text x="16" y="5" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="14" fill="#fbf3df">Zod check</text></g>
+       </g><g transform="matrix(0.866,-0.5,0,1,834.6,400)"><text x="18" y="34" font-family="'Courier New', Courier, monospace" font-weight="700" font-size="16" fill="#ffd166">/api/checkout</text><text x="18" y="58" font-family="'Courier New', Courier, monospace" font-weight="700" font-size="16" fill="#ffd166">/api/cart</text><text x="18" y="82" font-family="'Courier New', Courier, monospace" font-weight="700" font-size="16" fill="#ffd166">/api/orders …</text></g><polygon points="1300,334 1490.5,444 1300,554 1109.5,444" fill="#fbf3df" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round" /><polygon points="1109.5,470 1300,580 1300,554 1109.5,444" fill="#e3cfa2" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round" /><polygon points="1490.5,470 1300,580 1300,554 1490.5,444" fill="#cdb789" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round" /><path d="M1170,360 V412 A130,58 0 0,0 1430,412 V360 Z" fill="#2aa56f" stroke="#2a1a10" stroke-width="3"/><ellipse cx="1300" cy="360" rx="130" ry="58" fill="#3ecf8e" stroke="#2a1a10" stroke-width="3"/><path d="M1170,300 V352 A130,58 0 0,0 1430,352 V300 Z" fill="#2aa56f" stroke="#2a1a10" stroke-width="3"/><ellipse cx="1300" cy="300" rx="130" ry="58" fill="#3ecf8e" stroke="#2a1a10" stroke-width="3"/><path d="M1170,240 V292 A130,58 0 0,0 1430,292 V240 Z" fill="#2aa56f" stroke="#2a1a10" stroke-width="3"/><ellipse cx="1300" cy="240" rx="130" ry="58" fill="#3ecf8e" stroke="#2a1a10" stroke-width="3"/><text x="1300" y="248" text-anchor="middle" font-family="Rockwell, 'Rockwell Extra Bold', 'Bodoni MT Black', Georgia, 'Times New Roman', serif" font-weight="900" font-size="28" fill="#2a1a10">Postgres</text><g transform="translate(1130 350)">
+         <path d="M0,-40 L36,-28 V6 Q36,32 0,46 Q-36,32 -36,6 V-28 Z" fill="#b42f26" stroke="#2a1a10" stroke-width="4"/>
+         <text y="10" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="20" fill="#fbf3df">RLS</text>
+       </g>
+<path class="wire" d="M347.6,317.5 Q582.45,170 817.3,290 Q1058.65,170 1300,180"/>
+
+<!-- the order (brass) goes in, the receipt (green) comes back -->
+<g opacity="0"><g><circle r="16" fill="#d8a23a" stroke="#2a1a10" stroke-width="3"/><text y="5" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="13" fill="#2a1a10">₹</text></g>
+  <animateMotion path="M347.6,317.5 Q582.45,170 817.3,290 Q1058.65,170 1300,180" dur="8s" keyPoints="0;.5;.5;1;1" keyTimes="0;.2;.5;.7;1" calcMode="linear" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.7;.71;1" dur="8s" repeatCount="indefinite"/></g>
+<g opacity="0"><g><circle r="16" fill="#a8d8b9" stroke="#2a1a10" stroke-width="3"/><text y="5" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="13" fill="#2a1a10">✓</text></g>
+  <animateMotion path="M1300,180 Q1058.65,170 817.3,290 Q582.45,170 347.6,317.5" dur="8s" keyPoints="0;0;1;1" keyTimes="0;.72;.95;1" calcMode="linear" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.71;.72;.95;1" dur="8s" repeatCount="indefinite"/></g>
+<!-- someone else's cart: stopped by Row Level Security -->
+<g opacity="0"><g><circle r="16" fill="#f1b3ad" stroke="#2a1a10" stroke-width="3"/><text y="5" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="13" fill="#2a1a10">?</text></g>
+  <animateMotion path="M347.6,317.5 Q582.45,170 817.3,290 Q1058.65,170 1300,180" dur="8s" begin="4s" keyPoints="0;.5;.5;.93;.93" keyTimes="0;.18;.3;.45;1" calcMode="linear" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.45;.5;1" dur="8s" begin="4s" repeatCount="indefinite"/></g>
+<g opacity="0" transform="translate(1070 140)">
+  <rect x="-10" y="-30" width="210" height="44" rx="10" fill="#b42f26" stroke="#2a1a10" stroke-width="3"/>
+  <text x="95" y="0" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="18" fill="#fbf3df">✕ blocked by RLS</text>
+  <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.44;.46;.62;.66;1" dur="8s" begin="4s" repeatCount="indefinite"/>
+</g>
+
+<g transform="translate(130 726)">
+    <circle r="22" fill="#b42f26" stroke="#2a1a10" stroke-width="3"/><text y="8" text-anchor="middle" font-family="Rockwell, 'Rockwell Extra Bold', 'Bodoni MT Black', Georgia, 'Times New Roman', serif" font-weight="900" font-size="22" fill="#fbf3df">1</text>
+    <text x="34" y="-2" font-family="Rockwell, 'Rockwell Extra Bold', 'Bodoni MT Black', Georgia, 'Times New Roman', serif" font-weight="900" font-size="26" fill="#6b1d18">Your browser</text>
+    <text x="34" y="24" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="600" font-size="16" fill="#5b4331">React pages · 3D tumbler · no secrets</text></g>
+<g transform="translate(640 726)">
+    <circle r="22" fill="#b42f26" stroke="#2a1a10" stroke-width="3"/><text y="8" text-anchor="middle" font-family="Rockwell, 'Rockwell Extra Bold', 'Bodoni MT Black', Georgia, 'Times New Roman', serif" font-weight="900" font-size="22" fill="#fbf3df">2</text>
+    <text x="34" y="-2" font-family="Rockwell, 'Rockwell Extra Bold', 'Bodoni MT Black', Georgia, 'Times New Roman', serif" font-weight="900" font-size="26" fill="#6b1d18">Next.js API</text>
+    <text x="34" y="24" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="600" font-size="16" fill="#5b4331">rate limit · origin · login · Zod</text></g>
+<g transform="translate(1140 726)">
+    <circle r="22" fill="#b42f26" stroke="#2a1a10" stroke-width="3"/><text y="8" text-anchor="middle" font-family="Rockwell, 'Rockwell Extra Bold', 'Bodoni MT Black', Georgia, 'Times New Roman', serif" font-weight="900" font-size="22" fill="#fbf3df">3</text>
+    <text x="34" y="-2" font-family="Rockwell, 'Rockwell Extra Bold', 'Bodoni MT Black', Georgia, 'Times New Roman', serif" font-weight="900" font-size="26" fill="#6b1d18">Supabase</text>
+    <text x="34" y="24" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="600" font-size="16" fill="#5b4331">RLS · place_order() · admin_stats()</text></g>
+</svg>

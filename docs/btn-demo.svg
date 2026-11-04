@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 124" role="img" aria-label="LIVE DEMO">
+<title>LIVE DEMO</title>
+<style>
+  .bulb{fill:#fff6c2;stroke:#2a1a10;stroke-width:1}
+  .b0{animation:blink 1s steps(1) infinite}
+  .b1{animation:blink 1s steps(1) infinite .5s}
+  @keyframes blink{0%{opacity:1}50%{opacity:.25}}
+  .steam{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-dasharray:60 200;animation:steam 3.2s ease-in-out infinite;opacity:0}
+  .steam.s2{animation-delay:1s}.steam.s3{animation-delay:2s}
+  @keyframes steam{0%{stroke-dashoffset:60;opacity:0}30%{opacity:.85}100%{stroke-dashoffset:-140;opacity:0}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><clipPath id="face"><rect x="8" y="8" width="410" height="92" rx="20"/></clipPath></defs>
+<rect x="18" y="22" width="410" height="92" rx="20" fill="#2a1a10"/>
+<g>
+  <animateTransform attributeName="transform" type="translate" values="0 0;0 0;10 12;0 0;0 0" keyTimes="0;.62;.68;.78;1" dur="4s" begin="0s" repeatCount="indefinite"/>
+  <rect x="8" y="8" width="410" height="92" rx="20" fill="#b42f26" stroke="#2a1a10" stroke-width="5"/>
+  <rect x="18" y="18" width="390" height="72" rx="14" fill="none" stroke="#ffd166" stroke-width="2" stroke-dasharray="8 6" opacity=".8"/>
+  <g clip-path="url(#face)">
+    <rect x="-120" y="-20" width="70" height="160" fill="#fff" opacity=".28" transform="skewX(-20)">
+      <animate attributeName="x" values="-160;-160;520" keyTimes="0;.55;1" dur="4s" begin="0s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <circle class="bulb b0" cx="30" cy="12" r="3.2"/><circle class="bulb b1" cx="30" cy="96" r="3.2"/><circle class="bulb b0" cx="56" cy="12" r="3.2"/><circle class="bulb b1" cx="56" cy="96" r="3.2"/><circle class="bulb b0" cx="82" cy="12" r="3.2"/><circle class="bulb b1" cx="82" cy="96" r="3.2"/><circle class="bulb b0" cx="108" cy="12" r="3.2"/><circle class="bulb b1" cx="108" cy="96" r="3.2"/><circle class="bulb b0" cx="134" cy="12" r="3.2"/><circle class="bulb b1" cx="134" cy="96" r="3.2"/><circle class="bulb b0" cx="160" cy="12" r="3.2"/><circle class="bulb b1" cx="160" cy="96" r="3.2"/><circle class="bulb b0" cx="186" cy="12" r="3.2"/><circle class="bulb b1" cx="186" cy="96" r="3.2"/><circle class="bulb b0" cx="212" cy="12" r="3.2"/><circle class="bulb b1" cx="212" cy="96" r="3.2"/><circle class="bulb b0" cx="238" cy="12" r="3.2"/><circle class="bulb b1" cx="238" cy="96" r="3.2"/><circle class="bulb b0" cx="264" cy="12" r="3.2"/><circle class="bulb b1" cx="264" cy="96" r="3.2"/><circle class="bulb b0" cx="290" cy="12" r="3.2"/><circle class="bulb b1" cx="290" cy="96" r="3.2"/><circle class="bulb b0" cx="316" cy="12" r="3.2"/><circle class="bulb b1" cx="316" cy="96" r="3.2"/><circle class="bulb b0" cx="342" cy="12" r="3.2"/><circle class="bulb b1" cx="342" cy="96" r="3.2"/><circle class="bulb b0" cx="368" cy="12" r="3.2"/><circle class="bulb b1" cx="368" cy="96" r="3.2"/><circle class="bulb b0" cx="394" cy="12" r="3.2"/><circle class="bulb b1" cx="394" cy="96" r="3.2"/><circle class="bulb b0" cx="30" cy="38" r="3.2"/><circle class="bulb b1" cx="396" cy="38" r="3.2"/><circle class="bulb b0" cx="30" cy="64" r="3.2"/><circle class="bulb b1" cx="396" cy="64" r="3.2"/><circle class="bulb b0" cx="30" cy="90" r="3.2"/><circle class="bulb b1" cx="396" cy="90" r="3.2"/>
+  <g transform="translate(66 54)"><circle r="24" fill="#ffd166" stroke="#2a1a10" stroke-width="3"/><path d="M-7,-12 L13,0 L-7,12 Z" fill="#b42f26" stroke="#2a1a10" stroke-width="2.5" stroke-linejoin="round"/></g>
+  <text x="108" y="56" font-family="Rockwell, 'Rockwell Extra Bold', 'Bodoni MT Black', Georgia, 'Times New Roman', serif" font-weight="900" font-size="34" fill="#fbf3df" stroke="#2a1a10" stroke-width="5" paint-order="stroke" textLength="198" lengthAdjust="spacingAndGlyphs">LIVE DEMO</text>
+  <text x="110" y="82" font-family="'Courier New', Courier, monospace" font-weight="700" font-size="16" fill="#ffd166" textLength="272.6" lengthAdjust="spacingAndGlyphs">kaapi-kadai-sail22.vercel.app</text>
+</g>
+</svg>
