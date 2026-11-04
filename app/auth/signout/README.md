@@ -13,7 +13,7 @@ The redirect goes to `NEXT_PUBLIC_SITE_URL` when it is set, otherwise to the req
 
 ## Who calls it
 
-The "Log out" button in `app/Shop.tsx`. It is a plain HTML form (`action="/auth/signout" method="post"`), so it works without any client-side code.
+The "Log out" button in `app/_components/NavLinks.tsx` (under the signboard). It is a plain HTML form (`action="/auth/signout" method="post"`), so it works without any client-side code.
 
 ## Good to know
 

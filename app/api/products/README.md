@@ -1,6 +1,6 @@
 # api/products
 
-Lets the shop owner add products.
+Lets the shop owner add, edit and delete products.
 
 ## `POST /api/products`
 
@@ -15,6 +15,7 @@ Lets the shop owner add products.
 | `name` | Text, 1 to 60 characters, trimmed |
 | `unit` | Text, 1 to 30 characters, trimmed |
 | `price_inr` | Whole number, 1 to 100000 |
+| `category`, `tamil_name`, `description`, `stock`, `art`, `tag`, `is_active` | Optional, added by `expand.sql` (see `productInput`) |
 
 Unknown fields are rejected (`productInput` in `lib/validators.ts` is strict).
 
@@ -32,8 +33,8 @@ Only an owner (`profiles.role = 'admin'`). This is enforced by the `admin adds p
 
 ## Reading products
 
-There is no `GET` route. The home page (`app/page.tsx`) reads the `products` table straight from Supabase, and any logged-in user is allowed to read it.
+There is no `GET` route. The menu page (`app/(shop)/page.tsx`) reads the `products` table straight from Supabase, and any logged-in user is allowed to read it.
 
-## Not here yet
+## Changing and removing
 
-The page sends `DELETE /api/products/{id}` when the owner deletes a product. That route file is not in this repository. See [`../README.md`](../README.md#routes-the-page-calls-that-are-missing).
+`PATCH /api/products/{id}` (edit any field, including stock and on/off) and `DELETE /api/products/{id}` live in [`[id]/route.ts`]([id]/route.ts). Both are owner-only through Row Level Security.

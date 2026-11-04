@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { ZodTypeAny, z } from 'zod';
+import type { SupabaseClient, User } from '@supabase/supabase-js';
 import { serverClient } from './supabase';
 
 // Simple in-memory rate limiter (per server instance). On Vercel's serverless
@@ -12,10 +13,26 @@ function limited(key: string, max = 30, windowMs = 60_000) {
   return ++h.n > max;
 }
 
-const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
+export const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
+
+// Messages we raise ourselves in SQL (code P0001) are written for customers, so pass
+// them through. Anything else stays generic so table details never leak to the page.
+export function dbFail(error: { code?: string; message?: string } | null, fallback: string, status = 400) {
+  if (error?.code === 'P0001' && error.message) {
+    const m = error.message;
+    return fail(m.charAt(0).toUpperCase() + m.slice(1) + '.', status);
+  }
+  return fail(fallback, status);
+}
+
+type Passed<B> = { res?: undefined; supabase: SupabaseClient; user: User; body: B };
+type Blocked = { res: NextResponse };
 
 // Runs on every API call: rate limit, same-origin check (CSRF), login check, Zod validation.
-export async function guard<S extends ZodTypeAny>(req: Request, schema?: S) {
+// With a schema, a passing call always has a typed `body`.
+export async function guard(req: Request): Promise<Blocked | Passed<undefined>>;
+export async function guard<S extends ZodTypeAny>(req: Request, schema: S): Promise<Blocked | Passed<z.infer<S>>>;
+export async function guard<S extends ZodTypeAny>(req: Request, schema?: S): Promise<Blocked | Passed<z.infer<S> | undefined>> {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local';
   if (limited(`${ip}:${new URL(req.url).pathname}`)) return { res: fail('Too many requests. Try again in a minute.', 429) };
 

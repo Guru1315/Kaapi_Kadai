@@ -13,11 +13,19 @@
 
 # ☕ Kaapi Kadai
 
-A small online shop for filter coffee and tumblers. 🛒 Customers log in, add products to a cart and place orders. 👑 The shop owner adds and deletes products.
+A small online shop for filter coffee, brass tumblers and tiffin, dressed up as a **1983 Madras coffee shop**. 🛒 Customers browse the menu, keep favourites, apply coupons, order and track delivery. 👑 The owner runs the kadai from a dashboard.
 
 🌍 **Live site:** https://kaapi-kadai-sail22.vercel.app
 
-The Site`s UI may be looking not good or looking simple ,Soon i will look at that and i will make sure to look embrasse!
+### 🎞️ The look: Madras, 1983
+
+- 🪧 A hand-painted red **signboard** with chasing marquee bulbs, Tamil lettering (காப்பி கடை) and tin-plate nav that sways on its strings
+- 🌅 A sunset **poster hero** with a rotating sunburst, a Madras skyline (gopuram, Central Station clock tower, LIC building, palms, striped 80s sun) and a black-and-yellow **Ambassador taxi** driving past
+- 🏺 A real-time **3D brass tumbler and davara** (three.js) with frothy kaapi, rising steam and orbiting coffee beans. Drag to spin it
+- 🎟️ Menu cards that **tilt in 3D** toward your pointer and **flip over** to show the description and reviews
+- 🧾 The cart is a typewritten **cash-bill book** that gets an "ORDER PLACED" rubber stamp; orders are **cinema-ticket stubs** with a delivery cycle riding the tracker
+- ✉️ An **Inland Letter Card** address form, a **Kaapi Club** punch card, a chalkboard of offers, Madras-check footer, kolam paper and film grain
+- ♿ Every animation turns off with the system "reduce motion" setting; the 3D scene falls back to a drawing without WebGL
 
 > 💡 If the site asks you to log in to Vercel, turn off Vercel Authentication: Vercel project > Settings > Deployment Protection.
 
@@ -26,19 +34,25 @@ The Site`s UI may be looking not good or looking simple ,Soon i will look at tha
 | | Feature | Who | How |
 |---|---|---|---|
 | 🔑 | Sign up and log in | Everyone | Email and password, or Google |
-| 🛍️ | Browse products | Logged-in users | Products load from the database |
-| 🧺 | Add to cart, change quantity, remove | Logged-in users | Each user sees only their own cart |
-| 📦 | Place an order | Logged-in users | Total is worked out on the database from real prices |
-| 🧾 | View past orders | Logged-in users | Each user sees only their own orders |
-| 👑 | Add and delete products | Owner only | Enforced by database rules, not only by the page |
+| 🛍️ | Browse the menu by category, search, sort | Logged-in users | Products, categories and ratings load from the database |
+| ♥ | Favourites | Logged-in users | Saved per user in `wishlist` |
+| 🧺 | Cart: add, change quantity, remove | Logged-in users | Each user sees only their own cart |
+| 🏷️ | Coupons | Logged-in users | Live codes on the chalkboard; discount worked out in the database |
+| 📦 | Place an order | Logged-in users | Checks address and stock, adds ₹40 delivery below ₹499, all inside `place_order()` |
+| 🚲 | Track and cancel orders | Logged-in users | Placed → Brewing → On the cycle → Delivered; cancel while still placed |
+| ⭐ | Reviews | Customers who bought the item | One review per product, enforced by the database |
+| ☕ | Kaapi Points | Logged-in users | 1 point per ₹10, shown on the Kaapi Club card |
+| 📊 | Dashboard: revenue, 7-day chart, best sellers, reviews | Owner only | One `admin_stats()` call |
+| 👑 | Manage orders, menu, stock, coupons | Owner only | Enforced by database rules, not only by the page |
 
-💳 Orders are recorded only. There is no payment step yet.
+💳 Orders are recorded as cash on delivery. There is no online payment step yet.
 
 ## 🧰 Built with
 
 - ⚛️ Next.js 15 and React 19 (frontend and API routes)
 - 🗄️ Supabase (Postgres database, login, Row Level Security)
 - 🛡️ Zod (input validation)
+- 🧊 three.js (the 3D tumbler), plain CSS for everything else
 - ▲ Vercel (hosting)
 
 ## 🔄 How a request flows
@@ -70,23 +84,29 @@ The Site`s UI may be looking not good or looking simple ,Soon i will look at tha
 
 ```
 app/
-  api/            Products, cart and checkout routes
+  (shop)/         Menu (home), cart, orders, profile and owner pages + the signboard layout
+  _components/    3D tumbler, menu cards, bill, tickets, owner panels, SVG art
+  api/            Products, cart, checkout, orders, reviews, wishlist, profile, coupons
   auth/           Google and email callback, sign out
-  login/          Login and sign-up page
-  Shop.tsx        Shop page (products, cart, orders, owner panel)
+  login/          Cinema-poster login and sign-up page
+  globals.css     The whole Madras 1983 look and all animations
 lib/
   guard.ts        Rate limit, origin check, login check, validation
   supabase.ts     Server-side Supabase client
+  viewer.ts       Signed-in user + profile, once per request
   validators.ts   Zod schemas
+  types.ts, format.ts   Shared types, ₹ formatting, order-status labels
 middleware.ts     Keeps the session fresh, redirects logged-out visitors
-supabase/schema.sql   Tables, security rules, checkout function, sample products
+public/retro/     Skyline and kolam background art (made by scripts/gen-retro-art.mjs)
+supabase/schema.sql   Original tables, security rules, sample products
+supabase/expand.sql   Categories, stock, reviews, wishlist, coupons, order tracking, dashboard
 docs/             Banner and diagram used in this README
 ```
 
 ## 💻 Run it on your computer
 
 1. 🆕 Create a free project at supabase.com.
-2. 🗄️ In the Supabase SQL Editor, open a new query, paste all of `supabase/schema.sql` and click Run. Run it once only.
+2. 🗄️ In the Supabase SQL Editor, open a new query, paste all of `supabase/schema.sql` and click Run. Run it once only. Then do the same with `supabase/expand.sql` (safe to run again). **Upgrading the live shop?** Run only `expand.sql`; your products, users and orders are kept.
 3. 📝 Copy `.env.example` to `.env.local` and fill in the values from Supabase > Project Settings > API:
 
 ```
@@ -150,11 +170,9 @@ This is how the live site was set up.
 - 💳 **No payments.** Add Razorpay or Stripe before charging real money.
 - 🚦 **Rate limiting resets** when the server restarts or when Vercel runs a second instance. For strict limits, switch `lib/guard.ts` to Upstash Redis (`@upstash/ratelimit`).
 - 💾 **Backups.** The free Supabase plan has no daily backups. Use the Pro plan or schedule `pg_dump`.
-- ✏️ **Product editing.** The database allows owners to update products, but this repository has no `PUT /api/products/:id` route and the page has no edit button yet.
-- 🧩 **Routes missing from this repository.** The page calls `/api/checkout`, `/api/cart/{id}` (change quantity, remove) and `/api/products/{id}` (delete). Here, the checkout folder is spelled `cheackout` and the `[id]` routes do not exist, so those buttons would fail until the routes are added. Details are in [`app/api/README.md`](app/api/README.md#routes-the-page-calls-that-are-missing).
 - 🖼️ **Missing images.** `docs/banner.svg` and `docs/architecture.svg` are referenced at the top of this file but are not in the repository.
 - 📧 **Email sending.** Supabase's built-in email sender is rate limited. Set up your own SMTP for production.
-- 🧪 **Not fully tested.** The project builds and deploys, but the full flow (sign up, order, owner actions) has not been run end to end.
+- 🧪 **Testing.** The database rules and functions in `expand.sql` were tested against Postgres (checkout maths, stock, coupons, cancellations, reviews, owner-only access). The pages were checked with sample data. A full sign-up-to-delivery run against a real Supabase project has not been done yet.
 
 ## 🧯 Troubleshooting
 
@@ -165,4 +183,6 @@ This is how the live site was set up.
 | `relation "profiles" already exists` | `schema.sql` was already run. Do not run it again. |
 | `Request blocked: wrong origin` | You opened the site from an address other than `NEXT_PUBLIC_SITE_URL`. |
 | Site asks for a Vercel login | Turn off Vercel Authentication in Deployment Protection. |
-| No "Manage products" box after logging in | Your account is not an owner. See "Make someone the owner". |
+| No "Owner" plate in the nav after logging in | Your account is not an owner. See "Make someone the owner". |
+| Yellow notice "run supabase/expand.sql" | The upgrade has not been applied yet. Run `expand.sql` in the SQL Editor. |
+| "Add your phone and delivery address first" | Fill in the Profile page before placing an order. |

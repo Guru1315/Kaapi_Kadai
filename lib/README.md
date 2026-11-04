@@ -7,10 +7,15 @@ Shared server code used by the API routes and pages.
 | `guard.ts` | Checks every API request: rate limit, same-origin, login, input validation |
 | `supabase.ts` | Creates the server-side Supabase client |
 | `validators.ts` | Zod schemas for request input |
+| `viewer.ts` | `getViewer()`: the signed-in user and profile, fetched once per request (falls back gracefully before `expand.sql`) |
+| `types.ts` | Shared TypeScript types for products, orders, coupons, stats |
+| `format.ts` | `rs()` rupee formatting, order-status labels in English and Tamil, delivery constants |
 
 ## guard.ts
 
-`guard(req, schema?)` returns either `{ res }` (a ready-made error response to return straight away) or `{ supabase, user, body }` when everything passed.
+`guard(req, schema?)` returns either `{ res }` (a ready-made error response to return straight away) or `{ supabase, user, body }` when everything passed. With a schema, TypeScript knows `body` is the parsed type.
+
+`dbFail(error, fallback)` turns a database error into a response: messages raised on purpose in SQL (`P0001`) are shown to the customer, anything else becomes the generic `fallback`.
 
 Typical use in a route:
 
@@ -35,11 +40,15 @@ The rate limiter lives in one server instance's memory, so it resets on restart 
 
 ## validators.ts
 
-| Schema | Used for | Rules |
-|---|---|---|
-| `productInput` | Adding a product | `name` 1-60 chars, `unit` 1-30 chars, `price_inr` whole number 1-100000 |
-| `cartAdd` | Adding to cart | `product_id` is a UUID |
-| `cartQty` | Changing quantity | `qty` whole number 1-20 |
-| `idParam` | Ids in URLs | a UUID |
+| Schema | Used for |
+|---|---|
+| `productInput`, `productPatch` | Adding and editing products (name, Tamil name, pack, price, stock, category, picture, tag, description, on/off) |
+| `cartAdd`, `cartQty` | Adding to cart, changing quantity (1-20); `cartAdd` also toggles favourites |
+| `checkoutInput` | Optional coupon code and kitchen note |
+| `profileInput` | Name, phone, address, 6-digit pincode |
+| `reviewInput` | 1-5 stars and an optional comment up to 300 chars |
+| `orderStatusInput` | Owner's status change |
+| `couponInput`, `couponPatch` | Owner's coupons |
+| `idParam`, `codeParam` | Ids and coupon codes in URLs |
 
-The object schemas are `.strict()`, so extra fields are rejected. `cartQty` and `idParam` are not used by any route in this repository yet; they are ready for the missing `[id]` routes (see [`app/api/README.md`](../app/api/README.md#routes-the-page-calls-that-are-missing)).
+The object schemas are `.strict()`, so extra fields are rejected. The database has matching CHECK constraints, so bad data is stopped twice.

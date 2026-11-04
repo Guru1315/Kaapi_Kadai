@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
+import type { CookieList } from './lib/supabase';
 
 // Keeps the login session fresh and sends logged-out visitors to /login.
 export async function middleware(req: NextRequest) {
@@ -10,7 +11,7 @@ export async function middleware(req: NextRequest) {
     {
       cookies: {
         getAll: () => req.cookies.getAll(),
-        setAll: (list) => {
+        setAll: (list: CookieList) => {
           list.forEach(({ name, value }) => req.cookies.set(name, value));
           res = NextResponse.next({ request: req });
           list.forEach(({ name, value, options }) => res.cookies.set(name, value, options));
@@ -27,4 +28,5 @@ export async function middleware(req: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'] };
+// Static art (the skyline and kolam backgrounds) must load on the login page too.
+export const config = { matcher: ['/((?!_next/static|_next/image|favicon.ico|retro/).*)'] };

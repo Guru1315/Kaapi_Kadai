@@ -12,6 +12,7 @@
     "jsx": "preserve",
     "incremental": true,
     "skipLibCheck": true,
+    "allowJs": true,
     "plugins": [{ "name": "next" }],
     "paths": { "@/*": ["./*"] }
   },

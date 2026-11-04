@@ -32,6 +32,6 @@ Unknown fields are rejected (`cartAdd` in `lib/validators.ts` is strict).
 
 The `cart_items` table has a Row Level Security policy, `own cart`, that only allows rows where `user_id = auth.uid()`. The route also sets `user_id` from the logged-in user, never from the request.
 
-## Not here yet
+## Changing and removing
 
-The page also sends `PATCH /api/cart/{product_id}` (change quantity) and `DELETE /api/cart/{product_id}` (remove). Those route files are not in this repository. See [`../README.md`](../README.md#routes-the-page-calls-that-are-missing).
+`PATCH /api/cart/{product_id}` with `{ "qty": n }` changes the quantity and `DELETE /api/cart/{product_id}` removes the line. Both live in [`[id]/route.ts`]([id]/route.ts).
